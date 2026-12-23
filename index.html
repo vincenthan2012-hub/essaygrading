@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅卷室 · 英语作文批改</title><link rel="stylesheet" href="/style.css">
+</head>
+<body class="signed-out">
+<header class="topbar"><div class="top-inner">
+<a class="brand" href="/" aria-label="阅卷室首页"><span class="logo">✎</span><span>阅卷室<small> ESSAY STUDIO</small></span></a>
+<div class="top-actions"><button id="historyBtn" class="button subtle">批改历史</button><button id="logout" class="button subtle">退出登录</button><button id="settingsBtn" class="button subtle"><span aria-hidden="true">⚙</span> 模型设置</button></div>
+</div></header>
+<main>
+<section class="hero"><div>
+<div class="eyebrow"><span></span> ENGLISH WRITING STUDIO</div>
+<h1>英语作文批改<span>。</span></h1>
+<p>从题意到语言，逐项给分，逐句给出改进建议。</p>
+</div><div class="stamp" aria-hidden="true"><div>ESSAY<br>REVIEW</div><b>✳</b><div>阅 卷 室</div></div></section>
+<div class="workflow"><div class="seg" aria-label="批改模式"><button id="single" class="selected" aria-pressed="true">单篇批改</button><button id="batch" aria-pressed="false">批量批改 <small>20</small></button></div><span id="modeHint">支持粘贴原文或上传手写作文</span></div>
+
+<section class="card config" aria-labelledby="configTitle">
+<h2 id="configTitle"><span class="step">01</span> 题目与评分标准</h2>
+<div class="fields"><label>考试类型<select id="exam"></select></label><label>写作题型<select id="task"></select></label><button class="button subtle" id="rubricBtn">查看评分细则 ↗</button></div>
+<div class="label-row"><label for="prompt">作文题目 <em>必填</em></label><label class="upload"><input type="file" id="promptFile" accept="image/png,image/jpeg,image/webp">▧ 上传题图</label></div>
+<textarea id="prompt" rows="3" placeholder="输入或粘贴题目，包括写作要求、提示要点及参考材料。"></textarea>
+<div id="promptImage" hidden><img alt="作文题目原图"><button class="button subtle" id="promptOcr">识别题目</button><button class="button subtle" id="removePrompt">移除题图</button></div>
+<details id="local"><summary>补充评分细则</summary><label>卷别或地区评分细则<textarea id="custom" rows="2" placeholder="粘贴当地或本卷的评分细则。"></textarea></label><label>总分覆盖<input id="maxOverride" type="number" min="1" max="150" step="1" placeholder="使用默认总分"></label></details>
+</section>
+<div class="workbench">
+<section class="card pane" aria-labelledby="essayTitle">
+<div class="pane-head"><h2 id="essayTitle"><span class="step">02</span> 作文原文</h2><button class="link" id="sample">载入示例</button></div>
+<div id="batchTools" hidden><div class="batch-actions"><button class="button subtle" id="addStudent">＋ 学生</button><label class="upload"><input type="file" id="batchFiles" multiple accept="image/png,image/jpeg,image/webp">▧ 批量上传（每图一人）</label><span id="batchCount"></span></div><div id="students" class="student-list"></div><div class="student-edit"><input id="studentName" aria-label="学生姓名" placeholder="学生姓名"><button class="link" id="removeStudent">移除</button></div></div>
+<div class="tabs"><button class="active" id="textTab" aria-pressed="true">▤ &nbsp; 文本</button><button id="imageTab" aria-pressed="false">▧ &nbsp; 原图</button></div>
+<div id="textPane"><textarea id="essay" aria-label="作文原文" rows="12" placeholder="在此粘贴或输入英文作文。上传原图后，也可以编辑识别出的文字。"></textarea><div class="editor-footer"><span id="wordCount">0 词</span><label class="upload"><input type="file" id="essayFile" multiple accept="image/png,image/jpeg,image/webp">↑ 上传作文图片（可多选）</label></div></div>
+<div id="imagePane" hidden><div id="essayPages" class="essay-pages"></div><div class="editor-footer"><button id="essayOcr" class="button subtle">识别为文字</button><label class="upload"><input type="file" id="replaceImage" multiple accept="image/png,image/jpeg,image/webp">↑ 添加作文页</label></div></div>
+<div class="pane-foot"><span>上传清晰、平整的 JPG、PNG 或 WebP，每张最大 8 MB</span></div>
+</section>
+<section class="card pane feedback" aria-labelledby="feedbackTitle">
+<div class="pane-head"><h2 id="feedbackTitle"><span class="step">03</span> 批改反馈</h2><span id="resultTag" class="pill">待批改</span></div>
+<div class="tabs"><button id="reportTab" class="active" aria-pressed="true">▤ &nbsp; 文字反馈</button><button id="annotationTab" aria-pressed="false">✎ &nbsp; 图片标注</button></div>
+<div id="result"></div>
+<div class="pane-foot feedback-foot"><button id="download" class="button subtle" hidden>↓ 下载反馈</button><button id="grade" class="button primary">开始批改 <span>→</span></button></div>
+</section>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<footer><span>阅卷室 &nbsp; / &nbsp; 英语写作工作台</span><span>AI 评分供学习参考</span></footer>
+</main>
+<dialog id="settings"><form id="settingsForm"><div class="dialog-head"><h2>模型设置</h2><button type="button" class="close" aria-label="关闭">×</button></div><p>请选择支持图片输入和文字输出的模型，用于识别题目、转写作文、评分和定位批注。生图可使用独立服务商。API Key 和模型设置保存在当前浏览器的本地存储，作文和题目会发送给所选服务商。</p><div id="modelFields"></div><div id="imageTestResult" role="status"></div><div class="dialog-actions"><button class="button subtle" type="button" id="testVision">测试视觉与评分</button><button class="button subtle" type="button" id="testImage">测试生图</button><button class="button primary">保存设置</button></div></form></dialog>
+<dialog id="rubric"><div class="dialog-head"><h2>评分细则</h2><button type="button" class="close" aria-label="关闭">×</button></div><div id="rubricContent"></div></dialog>
+<dialog id="history"><div class="dialog-head"><h2>批改历史</h2><button type="button" class="close" aria-label="关闭">×</button></div><div id="historyContent"></div></dialog>
+<dialog id="auth" aria-labelledby="authTitle"><div class="auth-card">
+<div class="eyebrow"><span></span> ESSAY STUDIO</div><h1 id="authTitle">登录阅卷室</h1>
+<p>登录后，批改记录会保存到你的账号。</p>
+<form id="authForm" hidden>
+<label>邮箱<input id="authEmail" type="email" autocomplete="username" required></label>
+<label>密码<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label>
+<div class="auth-actions"><button class="button primary" id="signIn">登录</button><button class="button subtle" id="signUp" type="button">注册</button></div>
+</form>
+<p id="authStatus" role="status" aria-live="polite">正在连接 Supabase…</p>
+</div></dialog>
+<script src="/supabase-sdk.js"></script>
+<script type="module" src="/app.js"></script>
+</body></html>
