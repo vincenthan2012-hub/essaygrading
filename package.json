@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node start.js"
+    "start": "node start.js",
+    "build": "node build.js"
   },
   "engines": {
     "node": ">=22"

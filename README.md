@@ -25,3 +25,7 @@ npm start
 若服务商连接超时，检查本机 HTTPS 代理。支持 Node.js 环境代理的版本（如 Node.js 24.7）会优先读取 `HTTPS_PROXY`，macOS 上也会读取已启用的系统 HTTPS 代理。代理设置变更后需重启工作台。
 
 「批改历史」将成功生成的文字反馈和批注图保存到 Supabase。登录同一账号可查看最近 100 条并重新下载。本机旧历史可在登录后从「批改历史 → 导入此浏览器的旧记录」复制到当前账号。
+
+## Netlify 部署
+
+仓库根目录的 `netlify.toml` 会构建静态页面并部署配置、批改两个函数。在 Netlify 设置 `SUPABASE_URL` 和 `SUPABASE_PUBLISHABLE_KEY`，启用 Functions 作用域后重新部署。Supabase Authentication 的 URL Configuration 需允许生产站点的登录回跳地址。线上图片请求至多 5 MB（包含编码后的数据）。
